@@ -18,21 +18,23 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Install dependencies
-      run: npm install
-
     - name: Build Web Assets
-      run: npm run build
+      run: |
+        npm install
+        npm run build
 
     - name: Sync Capacitor
       run: npx cap sync
+
+    - name: Set Execution Permission
+      run: chmod +x android/gradlew
 
     - name: Build APK
       working-directory: android
       run: ./gradlew assembleDebug
 
     - name: Upload APK
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
-        name: market-fiyat-debug-apk
+        name: market-fiyat-apk
         path: android/app/build/outputs/apk/debug/app-debug.apk
