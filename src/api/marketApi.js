@@ -4,7 +4,7 @@ import axios from 'axios';
  * In development:
  * Browser -> Vite (localhost:5173/api) -> Express Proxy (localhost:3001/api) -> API
  */
-const BASE_URL = '/api/v2';
+const BASE_URL = 'https://market-fiyat.onrender.com/api/v2';
 
 /**
  * Default payload for the /search endpoint.
